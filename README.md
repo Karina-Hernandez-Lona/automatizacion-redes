@@ -259,3 +259,110 @@ La actividad permitió comprender cómo la programación puede utilizarse para s
 ### Estado de la práctica
  
 **Práctica 05: Completada.**
+
+## Práctica 6
+### Más scripts en Python para la automatización de redes
+**Estado:** Completada.
+
+### Objetivo
+Ampliar la experiencia de la Práctica 5 construyendo tres topologías distintas en GNS3 y desarrollando un script de Python independiente para cada una. Cada script se conecta al dispositivo por Telnet, envía comandos de configuración y consulta, y muestra la respuesta obtenida.
+
+### Actividades realizadas
+
+#### 1. Preparación del entorno
+Se verificó el funcionamiento de GNS3, se abrió el repositorio `automatizacion-redes` en Visual Studio Code y se revisaron los scripts de la Práctica 5.
+
+Como `telnetlib` fue retirada de la biblioteca estándar a partir de Python 3.13, se utilizó la librería **Netmiko** (con `device_type: cisco_ios_telnet`) como alternativa compatible. Netmiko se instaló junto con sus dependencias (Paramiko, ntc-templates, textfsm, entre otras).
+
+#### 2. Topologías construidas en GNS3
+
+| Topología | Dispositivos | Configuración principal |
+|-----------|--------------|-------------------------|
+| **1. Comunicación entre dos routers** | R1 y R2 | R1 Gi0/0: `10.10.12.1/30` · R2 Gi0/0: `10.10.12.2/30` |
+| **2. Red LAN** | R-LAN, switch y PCs | R-LAN Gi0/1: `192.168.10.1/24` · PC1: `192.168.10.10/24`, gateway `192.168.10.1` |
+| **3. Interconexión de dos redes** | R-CORE, switches y PCs | R-CORE Gi0/1: `192.168.1.1/24` · Gi0/2: `192.168.2.1/24` |
+
+#### 3. Scripts desarrollados
+Estructura dentro del repositorio:
+
+```text
+src/practica_06/
+├── conexion_gns3.py
+├── topologia_1_routers.py
+├── topologia_2_lan.py
+└── topologia_3_dos_redes.py
+```
+
+La función reutilizable `configurar_y_consultar()` (en `conexion_gns3.py`) realiza lo siguiente:
+
+- Recibe los datos del dispositivo (nombre, tipo, host, puerto y credenciales).
+- Establece la conexión Telnet con `ConnectHandler`.
+- Entra al modo enable si existe contraseña `secret`.
+- Envía los comandos de configuración con `send_config_set()`.
+- Guarda la configuración con `save_config()`.
+- Ejecuta los comandos de consulta con `send_command()` y muestra la salida.
+- Captura errores con `try/except` y cierra la sesión automáticamente.
+
+| Script | Función | Comandos de consulta |
+|--------|---------|----------------------|
+| `topologia_1_routers.py` | Configura hostname e interfaz de R1 y R2 y verifica la comunicación entre ellos | `show ip interface brief`, `ping 10.10.12.2` |
+| `topologia_2_lan.py` | Configura la interfaz LAN del router R-LAN | `show ip interface brief`, `show running-config interface GigabitEthernet0/1` |
+| `topologia_3_dos_redes.py` | Configura las dos interfaces que conectan las redes en R-CORE | `show ip interface brief`, `show ip route` |
+
+#### 4. Procedimiento de ejecución
+
+1. Iniciar la topología correspondiente en GNS3.
+2. Verificar que el dispositivo esté activo y que exista conectividad hacia su IP y puerto.
+3. Ejecutar el script desde la terminal de Visual Studio Code:
+
+```bash
+python src/practica_06/topologia_1_routers.py
+python src/practica_06/topologia_2_lan.py
+python src/practica_06/topologia_3_dos_redes.py
+```
+
+4. Observar la respuesta del programa.
+5. Comprobar en la consola del dispositivo que los comandos se aplicaron.
+
+#### 5. Verificación de resultados
+- Se revisó la salida de cada script (`show ip interface brief`, `show ip route`, `show running-config`).
+- Se comprobaron los parámetros de red en las PCs con `show ip`.
+- Se realizaron pruebas de conectividad con `ping`: PC1 hacia su gateway `192.168.10.1` y PC2 hacia `10.10.12.1`, ambas exitosas.
+
+### Conceptos aplicados
+
+- Librería Netmiko y conexión Telnet.
+- Funciones reutilizables y diccionarios en Python.
+- Configuración de hostname e interfaces en routers Cisco.
+- Direccionamiento IP y segmentación de redes.
+- Consulta de interfaces y tabla de rutas.
+- Control de versiones con Git y GitHub.
+
+### Problemas y soluciones
+
+| Problema | Causa | Solución |
+|-----------|--------|----------|
+| `telnetlib` no disponible | Fue retirada de la biblioteca estándar desde Python 3.13 | Se utilizó Netmiko como alternativa |
+| Comandos como `no shut` y `hostname R1` marcados como inválidos en PC1 | Se escribieron comandos de router en la consola de una PC virtual (VPCS) | Se usó `ip` para asignar la dirección en las PCs y los comandos de configuración solo en los routers |
+| `ping` entre PC5 y PC6 muestra "host not reachable" | Verificar configuración del gateway, estado de las interfaces del router y enlaces en la topología | *(completar con la solución aplicada)* |
+| Dificultades al establecer la conexión Telnet | Direcciones IP o puertos incorrectos y credenciales mal configuradas | Se verificaron IP, puerto de consola en GNS3 y credenciales antes de ejecutar |
+
+### Relación con las prácticas anteriores
+
+- **Práctica 5:** Primer script de automatización con Python y Telnet.
+  
+- **Práctica 6:** Extensión a tres escenarios de red distintos, con scripts independientes y reutilización de una función común.
+
+### Seguridad
+Antes de subir los archivos al repositorio se verificó que los scripts no incluyeran contraseñas, tokens ni información sensible (los campos `username`, `password` y `secret` se dejaron vacíos).
+
+### Conclusión
+Esta práctica permitió ampliar los conocimientos sobre automatización de redes con Python. Se trabajó con tres topologías diferentes y se comprobó que cada escenario requiere configuraciones y comandos específicos según los dispositivos, las conexiones y las necesidades de la red. Los scripts permitieron configurar interfaces, consultar el estado de los dispositivos y revisar tablas de rutas, tareas que normalmente se harían de forma manual.
+
+Para comprobar el funcionamiento se revisaron las respuestas de los dispositivos tras ejecutar los comandos, así como sus configuraciones directamente en las consolas. Automatizar con Python ahorra tiempo, reduce errores humanos y facilita repetir configuraciones.
+
+Como mejoras futuras se propone un manejo de errores más completo, validación de las conexiones, mejor protección de credenciales, reportes de resultados y el uso de protocolos más seguros como SSH.
+
+### Estado de la práctica
+
+**Práctica 06: Completada.**
