@@ -1,0 +1,206 @@
+# Práctica 6: Más scripts en Python para la automatización de redes
+**Equipo:** Miranda Rodríguez Castellanos, Karina Hernández Lona, Nahomi Itzel Martinez Rivas, Monserratt Guerra Cantú y Fabiola Rodríguez Rivera
+
+---
+
+## 1. Nombre y objetivo de la práctica
+
+**Nombre:** Más scripts en Python para la automatización de redes.
+
+**Objetivo:** ampliar lo realizado en la Práctica 5 construyendo tres topologías distintas en GNS3 y desarrollando un script de Python independiente para cada una. Cada script se conecta al dispositivo mediante Telnet, envía comandos de configuración y consulta, y muestra la respuesta obtenida, reduciendo la intervención manual y favoreciendo la repetibilidad de las operaciones.
+
+**Competencias:**
+
+- Preparar un entorno de red para la automatización.
+- Configurar y ejecutar un script de automatización para configurar un dispositivo de red vía Telnet.
+
+---
+
+## 2. Preparación del entorno
+
+- Se verificó el funcionamiento de GNS3 y de los dispositivos de red.
+- Se abrió el repositorio `automatizacion-redes` en Visual Studio Code y se comprobó que los scripts de la Práctica 5 estuvieran disponibles.
+- `telnetlib` fue retirada de la biblioteca estándar de Python a partir de la versión 3.13, por lo que se utilizó **Netmiko** como alternativa compatible, con el tipo de dispositivo `cisco_ios_telnet`.
+- Instalación de la librería:
+
+```bash
+pip install netmiko
+```
+
+---
+
+## 3. Descripción de las tres topologías
+
+### Topología 1. Comunicación entre dos routers
+
+| Dispositivo | Interfaz | Dirección IP | Máscara | Puerto de consola (GNS3) |
+|-------------|----------|--------------|---------|--------------------------|
+| R1 | GigabitEthernet0/0 | 10.10.12.1 | 255.255.255.252 | 5001 |
+| R2 | GigabitEthernet0/0 | 10.10.12.2 | 255.255.255.252 | 5002 |
+
+Dos routers conectados entre sí. Se configura el hostname y la interfaz de cada uno, y se consulta el estado de las interfaces y la conectividad.
+
+### Topología 2. Red LAN
+
+| Dispositivo | Interfaz | Dirección IP | Máscara | Puerto de consola (GNS3) |
+|-------------|----------|--------------|---------|--------------------------|
+| R-LAN | GigabitEthernet0/1 | 192.168.10.1 | 255.255.255.0 | 5003 |
+| PC1 | — | 192.168.10.10 (gateway 192.168.10.1) | 255.255.255.0 | — |
+
+Un router, un switch y varias PCs. Se configura la interfaz LAN del router y se consulta su configuración.
+
+### Topología 3. Interconexión de dos redes
+
+| Dispositivo | Interfaz | Dirección IP | Máscara | Puerto de consola (GNS3) |
+|-------------|----------|--------------|---------|--------------------------|
+| R-CORE | GigabitEthernet0/1 | 192.168.1.1 | 255.255.255.0 | 5004 |
+| R-CORE | GigabitEthernet0/2 | 192.168.2.1 | 255.255.255.0 | 5004 |
+| PC5 | — | 192.168.1.10 (gateway 192.168.1.1) | 255.255.255.0 | — |
+| PC6 | — | 192.168.2.10 (gateway 192.168.2.1) | 255.255.255.0 | — |
+
+Un router principal con dos segmentos LAN. Se configuran las interfaces que conectan ambas redes y se consulta la tabla de rutas.
+
+> Todos los dispositivos se acceden por Telnet en `127.0.0.1` usando el puerto de consola asignado por GNS3.
+
+---
+
+## 4. Estructura del repositorio
+
+```text
+automatizacion-redes/
+├── src/
+│   └── practica_06/
+│       ├── conexion_gns3.py
+│       ├── topologia_1_routers.py
+│       ├── topologia_2_lan.py
+│       └── topologia_3_dos_redes.py
+├── docs/
+│   └── practica-06/
+│       ├── README.md
+│       ├── topologia_1/
+│       ├── topologia_2/
+│       └── topologia_3/
+└── README.md
+```
+
+---
+
+## 5. Función de cada script
+
+### `conexion_gns3.py`
+
+Contiene la función reutilizable `configurar_y_consultar(dispositivo, comandos_cfg, comandos_show)`, que:
+
+1. Recibe un diccionario con los datos del dispositivo (nombre, `device_type`, `host`, `port`, `username`, `password`, `secret`).
+2. Establece la conexión Telnet con `ConnectHandler`.
+3. Entra al modo enable si el dispositivo tiene contraseña `secret`.
+4. Envía los comandos de configuración con `send_config_set()` y guarda la configuración con `save_config()`.
+5. Ejecuta los comandos de consulta con `send_command()` y muestra la respuesta del dispositivo.
+6. Captura errores con `try/except` y cierra la sesión automáticamente al terminar el bloque `with`.
+
+### `topologia_1_routers.py`
+
+Configura R1 y R2 (hostname, interfaz `GigabitEthernet0/0`, `no shutdown`) y consulta su estado.
+
+| Router | Comandos de consulta |
+|--------|----------------------|
+| R1 | `show ip interface brief`, `ping 10.10.12.2` |
+| R2 | `show ip interface brief` |
+
+### `topologia_2_lan.py`
+
+Configura el router R-LAN (hostname e interfaz `GigabitEthernet0/1` con la IP `192.168.10.1/24`) y consulta su configuración.
+
+| Router | Comandos de consulta |
+|--------|----------------------|
+| R-LAN | `show ip interface brief`, `show running-config interface GigabitEthernet0/1` |
+
+### `topologia_3_dos_redes.py`
+
+Configura el router R-CORE (hostname y las interfaces `GigabitEthernet0/1` y `GigabitEthernet0/2` que conectan las dos redes) y consulta su estado y su tabla de rutas.
+
+| Router | Comandos de consulta |
+|--------|----------------------|
+| R-CORE | `show ip interface brief`, `show ip route` |
+
+---
+
+## 6. Procedimiento de ejecución
+
+1. Iniciar la topología correspondiente en GNS3.
+2. Verificar que el dispositivo esté activo y que exista conectividad hacia la dirección IP y el puerto utilizados.
+3. Abrir la terminal de Visual Studio Code en la raíz del repositorio y ejecutar el script:
+
+```bash
+python src/practica_06/topologia_1_routers.py
+python src/practica_06/topologia_2_lan.py
+python src/practica_06/topologia_3_dos_redes.py
+```
+
+4. Observar la respuesta que muestra el programa.
+5. Comprobar directamente en la consola del dispositivo que los comandos se ejecutaron correctamente.
+6. Si ocurre un error, identificar la causa, corregirla y repetir la ejecución.
+
+---
+
+## 7. Evidencias de los resultados obtenidos
+
+Las capturas se organizan en carpetas independientes por topología.
+
+### Topología 1
+- Captura de la topología en GNS3: `topologia_1/topologia.png`
+- Ejecución del script: `topologia_1/ejecucion.png`
+- Comprobación en la consola del dispositivo: `topologia_1/comprobacion.png`
+
+### Topología 2
+- Captura de la topología en GNS3 (PCs conectadas al switch): `topologia_2/topologia.png`
+- Ejecución del script: `topologia_2/ejecucion.png`
+- Comprobación con `show ip` y `ping` desde PC1 hacia `192.168.10.1`: `topologia_2/comprobacion.png`
+
+### Topología 3
+- Captura de la topología en GNS3: `topologia_3/topologia.png`
+- Ejecución del script: `topologia_3/ejecucion.png`
+- Consulta de `show ip route` y pruebas de `ping` entre PC5 y PC6: `topologia_3/comprobacion.png`
+
+### Código
+- Capturas del código en Visual Studio Code y de la instalación de Netmiko: `codigo/`
+
+### Resultados observados
+- PC1 respondió correctamente al `ping` hacia su gateway `192.168.10.1`.
+- PC2 respondió correctamente al `ping` hacia `10.10.12.1` y hacia `10.10.12.2`.
+- Los scripts mostraron la salida de `show ip interface brief`, `show running-config` y `show ip route` de los routers.
+
+---
+
+## 8. Problemas presentados y soluciones aplicadas
+
+| Problema | Causa | Solución |
+|----------|-------|----------|
+| `telnetlib` no disponible | Fue retirada de la biblioteca estándar desde Python 3.13 | Se utilizó Netmiko con `cisco_ios_telnet` |
+| Los comandos `no shut`, `host R1` y `hostname R1` aparecían como inválidos en PC1 | Se escribieron comandos de router en la consola de una PC virtual (VPCS) | En las PCs se usó el comando `ip` y los comandos de configuración se enviaron solo a los routers |
+| `ip address 192.168.1.1 255.255.255.0` aparecía como "Invalid address" en PC5 y PC6 | Sintaxis incorrecta en VPCS | Se usó `ip <dirección> <máscara> <gateway>` |
+| `ping` de PC5 a PC6 mostraba "host (192.168.1.1) not reachable" | El gateway no respondía: se revisó el estado de las interfaces de R-CORE, las conexiones y el gateway configurado en cada PC | *(completar con la solución aplicada)* |
+| Dificultades al establecer la conexión Telnet | Direcciones IP o puertos incorrectos y credenciales mal configuradas | Se verificaron la IP, el puerto de consola en GNS3 y las credenciales antes de ejecutar |
+
+
+## 10. Conclusiones del equipo
+
+Esta práctica permitió ampliar los conocimientos sobre automatización de redes con Python. Se trabajó con tres topologías diferentes y se comprobó que cada escenario requiere configuraciones y comandos específicos según los dispositivos, las conexiones y las necesidades de la red.
+
+**¿Qué tareas de automatización se realizaron en cada topología?** Se configuraron interfaces y nombres de dispositivo, se consultó el estado y la configuración de los equipos y se revisó la tabla de rutas.
+
+**¿Qué diferencias se encontraron entre escenarios?** Principalmente en la cantidad de dispositivos, las conexiones y las configuraciones necesarias para lograr la comunicación.
+
+**¿Qué dificultades hubo con Telnet?** Verificar direcciones IP y puertos, configurar correctamente las credenciales y asegurar que los dispositivos estuvieran disponibles para recibir los comandos enviados desde Python.
+
+**¿Cómo se comprobó el funcionamiento?** Se revisaron las respuestas mostradas por los scripts y las configuraciones directamente en las consolas de los dispositivos, además de pruebas de `ping` entre equipos.
+
+**¿Qué ventajas ofrece automatizar con Python?** Ahorra tiempo, reduce errores humanos, permite repetir configuraciones de manera eficiente y facilita la administración y el mantenimiento de las redes.
+
+**¿Qué mejoras se podrían incorporar?** Un manejo de errores más completo, validaciones de conexión, mejor protección de credenciales, reportes de resultados y el uso de protocolos más seguros como SSH.
+
+Además, el trabajo colaborativo permitió compartir conocimientos y apoyarse en la resolución de problemas.
+
+---
+
+**Estado de la práctica: Completada.**

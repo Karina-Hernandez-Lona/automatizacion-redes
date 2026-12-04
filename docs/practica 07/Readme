@@ -1,0 +1,36 @@
+Gestión de Dispositivos de Red y Diseño de API REST
+
+## Objetivo
+Crear una base para administrar dispositivos de red usando archivos JSON, funciones en Python y pruebas unitarias, además de investigar las API REST y diseñar una estructura inicial de endpoints para el proyecto de automatización de redes.
+
+## Datos utilizados
+Dispositivos de red de las topologías de GNS3, guardados en `data/dispositivos.json`. Cada uno incluye ID, nombre, tipo, dirección IP, estado, puerto de administración y función dentro de la topología.
+
+## Formatos de datos
+- **JSON:** ligero, basado en pares clave-valor, ideal para APIs y automatización.
+- **YAML:** pensado para lectura humana, usa indentación y es común en configuraciones.
+- **XML:** lenguaje de etiquetas para estructuras complejas, usado en sistemas empresariales.
+
+## Funciones desarrolladas
+- `cargar_dispositivos()`: lee el JSON y devuelve la lista de dispositivos.
+- `buscar_dispositivo()`: localiza un dispositivo por su ID.
+- `validar_dispositivo()`: comprueba campos obligatorios y formatos válidos.
+
+## Pruebas unitarias
+Con `unittest` se verificaron 8 casos: búsqueda de dispositivos existentes e inexistentes, validación de dispositivos correctos e incompletos, lectura del JSON, nombre vacío, IP vacía y tipos de dato incorrectos. Se ejecutan con `python -m unittest discover`, y el resultado fue **8 pruebas, todas OK**.
+
+## Conceptos de API REST
+Una API permite la comunicación entre sistemas, y REST es un estilo de arquitectura sobre HTTP. El recurso principal es el dispositivo de red, accesible mediante endpoints, con métodos HTTP (GET, POST, PUT, DELETE) y códigos de estado (200, 201, 400, 404, 500).
+
+## Endpoints propuestos
+
+| Método | Endpoint | Función |
+|---|---|---|
+| GET | `/api/dispositivos` | Consultar todos |
+| GET | `/api/dispositivos/{id}` | Consultar uno |
+| POST | `/api/dispositivos` | Registrar |
+| PUT | `/api/dispositivos/{id}` | Actualizar |
+| DELETE | `/api/dispositivos/{id}` | Eliminar |
+
+## Conclusión
+Se logró organizar la información de los dispositivos en JSON, gestionarla con Python y validarla con pruebas unitarias. Se eligió JSON como formato más conveniente, y el diseño de endpoints servirá para implementar después una API con Flask que permita consultar, registrar, actualizar y eliminar dispositivos.
