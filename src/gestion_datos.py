@@ -3,9 +3,7 @@ from pathlib import Path
 
 
 def cargar_dispositivos(ruta):
-  
-    Carga los dispositivos desde un archivo JSON.
-    
+    """Lee y devuelve la informacion de un archivo JSON."""
     ruta = Path(ruta)
 
     with ruta.open("r", encoding="utf-8") as archivo:
@@ -13,21 +11,27 @@ def cargar_dispositivos(ruta):
 
 
 def buscar_dispositivo(dispositivos, identificador):
-    """
-    Busca un dispositivo por su ID.
-    """
+    """Busca y devuelve un dispositivo por su identificador."""
+    if not isinstance(dispositivos, list):
+        return None
+
     for dispositivo in dispositivos:
-        if dispositivo["id"] == identificador:
+        if isinstance(dispositivo, dict) and dispositivo.get("id") == identificador:
             return dispositivo
 
     return None
 
 
 def validar_dispositivo(dispositivo):
-    """
-    Valida que un dispositivo tenga los campos obligatorios.
-    """
-    campos_obligatorios = [
-        "nombre",
-        "tipo",
-   
+    """Comprueba que los campos obligatorios sean texto valido."""
+    if not isinstance(dispositivo, dict):
+        return False
+
+    campos = ["nombre", "tipo", "ip", "estado"]
+
+    for campo in campos:
+        valor = dispositivo.get(campo)
+        if not isinstance(valor, str) or not valor.strip():
+            return False
+
+    return True
