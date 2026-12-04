@@ -1,4 +1,4 @@
-# Práctica 08 - Desarrollo de una API REST con Flask
+# Práctica 09-10 - Desarrollo de una API REST con Flask
 
 ## 1. Objetivo de la API
 
