@@ -54,5 +54,5 @@ git init -b main
 Estado: Pendiente de sincronizar los archivos locales con GitHub.
 
 ## Conclusión
-
+pip freeze > requirements.txt
 Se verificó la instalación de Python y Git, así como la creación y activación del entorno virtual. Queda pendiente confirmar la ejecución final del programa desde su nueva ubicación y completar la sincronización del repositorio.
