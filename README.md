@@ -581,6 +581,11 @@ Finalmente, se concluye que disponer de una API para administrar dispositivos de
 
 **Práctica 08: Completada.**
 
+## Práctica 9
+### Pruebas, validación y sistema de automatización.
 
+**Estado:** Completada.
+
+### Objetivo
 
 
