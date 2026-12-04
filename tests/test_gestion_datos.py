@@ -14,9 +14,6 @@ from src.gestion_datos import (
 class TestGestionDatos(unittest.TestCase):
 
     def setUp(self):
-        """
-        Datos de prueba utilizados en cada test.
-        """
         self.dispositivos = [
             {
                 "id": 1,
@@ -35,9 +32,6 @@ class TestGestionDatos(unittest.TestCase):
         ]
 
     def test_buscar_dispositivo_existente(self):
-        """
-        Verifica que se encuentre un dispositivo existente.
-        """
         resultado = buscar_dispositivo(
             self.dispositivos,
             1
@@ -49,9 +43,6 @@ class TestGestionDatos(unittest.TestCase):
         )
 
     def test_buscar_dispositivo_inexistente(self):
-        """
-        Verifica que se devuelva None cuando no existe el dispositivo.
-        """
         resultado = buscar_dispositivo(
             self.dispositivos,
             99
@@ -60,9 +51,6 @@ class TestGestionDatos(unittest.TestCase):
         self.assertIsNone(resultado)
 
     def test_validar_dispositivo_correcto(self):
-        """
-        Verifica que un dispositivo válido sea aceptado.
-        """
         dispositivo = {
             "nombre": "R-LAN",
             "tipo": "Router Cisco IOS",
@@ -75,9 +63,6 @@ class TestGestionDatos(unittest.TestCase):
         )
 
     def test_validar_dispositivo_incompleto(self):
-        """
-        Verifica que un dispositivo incompleto sea rechazado.
-        """
         dispositivo = {
             "nombre": "R-LAN",
             "tipo": "Router Cisco IOS",
@@ -89,9 +74,6 @@ class TestGestionDatos(unittest.TestCase):
         )
 
     def test_cargar_dispositivos(self):
-        """
-        Verifica la carga correcta de un archivo JSON.
-        """
         with tempfile.TemporaryDirectory() as carpeta:
 
             ruta = Path(carpeta) / "datos.json"
@@ -119,6 +101,10 @@ class TestGestionDatos(unittest.TestCase):
                 resultado[0]["nombre"],
                 "R1"
             )
+
+
+if __name__ == "__main__":
+    unittest.main()
 
 
 if __name__ == "__main__":
