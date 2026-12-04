@@ -1,0 +1,46 @@
+  {
+    "id": 1,
+    "nombre": "R1",
+    "tipo": "Router Cisco IOS",
+    "ip": "10.10.12.1",
+    "estado": "Activo",
+    "puerto_telnet": 5001,
+    "funcion": "Enrutamiento y comunicación punto a punto"
+  },
+  {
+    "id": 2,
+    "nombre": "R2",
+    "tipo": "Router Cisco IOS",
+    "ip": "10.10.12.2",
+    "estado": "Activo",
+    "puerto_telnet": 5002,
+    "funcion": "Comunicación y enrutamiento entre dispositivos"
+  },
+  {
+    "id": 3,
+    "nombre": "R-LAN",
+    "tipo": "Router Cisco IOS",
+    "ip": "192.168.10.1",
+    "estado": "Activo",
+    "puerto_telnet": 5003,
+    "funcion": "Gateway principal de la red LAN"
+  },
+  {
+    "id": 4,
+    "nombre": "R-CORE-1",
+    "tipo": "Router Cisco IOS",
+    "ip": "192.168.1.1",
+    "estado": "Activo",
+    "puerto_telnet": 5004,
+    "funcion": "Enrutamiento central de la topología"
+  },
+  {
+    "id": 5,
+    "nombre": "R-CORE-2",
+    "tipo": "Router Cisco IOS",
+    "ip": "192.168.2.1",
+    "estado": "Activo",
+    "puerto_telnet": 5004,
+    "funcion": "Interconexión entre segmentos de red"
+  }
+]
