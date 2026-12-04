@@ -1,0 +1,9 @@
+{
+  "id": 1,
+  "nombre": "R1",
+  "tipo": "Router Cisco IOS",
+  "ip": "10.10.12.1",
+  "estado": "Activo",
+  "puerto_telnet": 5001,
+  "funcion": "Enrutamiento y comunicacion punto a punto"
+}

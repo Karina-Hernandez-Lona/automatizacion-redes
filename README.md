@@ -42,6 +42,16 @@ La infraestructura desarrollada servirá como base para las siguientes práctica
 
 **Práctica 02: Completada.**
 
+---
+
+# Práctica 7-8: Gestion de datos, API REST y pruebas unitarias
+
+**Estado:** Completada.
+
+Se agregó el archivo estructurado [data/dispositivos.json](data/dispositivos.json), las funciones de gestión en [src/gestion_datos.py](src/gestion_datos.py) y las pruebas unitarias en [tests/test_gestion_datos.py](tests/test_gestion_datos.py).
+
+La documentación completa, representaciones JSON/YAML/XML, diseño de endpoints y evidencias se encuentran en [docs/practica-07/README.md](docs/practica-07/README.md).
+
 
 # Práctica 3: Primer programa de Python para representar información de dispositivos
 

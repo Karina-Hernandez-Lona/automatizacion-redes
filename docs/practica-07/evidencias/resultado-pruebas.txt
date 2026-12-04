@@ -1,0 +1,16 @@
+Comando:
+python -m unittest discover -s tests -v
+
+Resultado:
+test_buscar_dispositivo_existente ... ok
+test_buscar_dispositivo_inexistente ... ok
+test_cargar_dispositivos ... ok
+test_validar_campo_con_tipo_incorrecto ... ok
+test_validar_dispositivo_correcto ... ok
+test_validar_dispositivo_incompleto ... ok
+test_validar_ip_vacia ... ok
+test_validar_nombre_vacio ... ok
+
+Ran 8 tests in 0.014s
+
+OK

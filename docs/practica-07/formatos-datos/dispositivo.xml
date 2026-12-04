@@ -1,0 +1,9 @@
+<dispositivo>
+  <id>1</id>
+  <nombre>R1</nombre>
+  <tipo>Router Cisco IOS</tipo>
+  <ip>10.10.12.1</ip>
+  <estado>Activo</estado>
+  <puerto_telnet>5001</puerto_telnet>
+  <funcion>Enrutamiento y comunicacion punto a punto</funcion>
+</dispositivo>
