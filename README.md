@@ -376,3 +376,211 @@ Como mejoras futuras se propone un manejo de errores más completo, validación 
 ### Estado de la práctica
 
 **Práctica 06: Completada.**
+
+## Práctica 7: Gestión de datos y pruebas unitarias
+
+**Estado: Completada.**
+
+Objetivo
+
+Desarrollar funciones para almacenar, consultar y validar información de dispositivos de red utilizando archivos JSON, así como verificar su correcto funcionamiento mediante pruebas unitarias.
+
+Actividades realizadas
+1. Creación de la estructura de datos
+
+Se creó el archivo:
+
+data/dispositivos.json
+
+
+para almacenar la información de los dispositivos de red de forma organizada y persistente.
+
+2. Desarrollo de funciones de gestión
+
+Se implementó el archivo:
+
+src/gestion_datos.py
+
+
+**con funciones para:**
+
+Leer dispositivos desde un archivo JSON.
+Buscar dispositivos por identificador.
+Validar la estructura y contenido de los datos.
+Manejar la información de manera segura.
+3. Desarrollo de pruebas unitarias
+
+**Se creó el archivo:**
+
+tests/test_gestion_datos.py
+
+
+utilizando la biblioteca unittest de Python.
+
+Las pruebas permitieron verificar:
+
+La lectura correcta de los dispositivos.
+La búsqueda de dispositivos por ID.
+La validación de información válida e inválida.
+El comportamiento esperado de las funciones ante distintos escenarios.
+Conceptos aplicados
+Python
+JSON
+Funciones
+Diccionarios y listas
+Validación de datos
+Pruebas unitarias con unittest
+Organización de proyectos
+Control de versiones con Git y GitHub
+Relación con las prácticas anteriores
+
+Esta práctica da continuidad al trabajo realizado en las prácticas previas al permitir almacenar y administrar la información de los dispositivos de red representados y automatizados anteriormente. Además, establece las bases necesarias para desarrollar una API que utilice estos datos de forma estructurada.
+
+**Conclusión**
+
+Durante esta práctica se implementó un sistema de gestión de datos basado en archivos JSON para almacenar información de dispositivos de red. Asimismo, se desarrollaron funciones que permiten consultar y validar dicha información de manera organizada. Las pruebas unitarias desempeñaron un papel fundamental al garantizar que las funciones operaran correctamente y que los cambios realizados no afectaran el comportamiento esperado del programa. Gracias a esta práctica se fortalecieron los conocimientos relacionados con el manejo de datos, la validación de información y la verificación automática del software, sentando las bases para la integración posterior de servicios web y APIs.
+
+Estado de la práctica
+
+**Práctica 07: Completada.**
+
+## Práctica 8
+### Desarrollo de una API REST con Flask para la administración de dispositivos
+
+**Estado:** Completada.
+
+### Objetivo
+
+Desarrollar una API REST utilizando Flask para administrar dispositivos de red mediante operaciones CRUD (Create, Read, Update y Delete), almacenando la información en un archivo JSON y aplicando pruebas unitarias para verificar el correcto funcionamiento de las funciones implementadas.
+
+### Actividades realizadas
+
+#### 1. Preparación del entorno
+
+- Se verificó la instalación de Python y Visual Studio Code.
+- Se activó el entorno virtual del proyecto.
+- Se instaló la biblioteca Flask.
+- Se actualizó el archivo `requirements.txt`.
+- Se comprobó la importación correcta de Flask.
+- Se verificó la existencia del archivo `data/dispositivos.json`.
+
+#### 2. Organización del proyecto
+
+Se agregó la siguiente estructura:
+
+```text
+src/
+├── api/
+│   └── app.py
+├── gestion_datos.py
+
+data/
+└── dispositivos.json
+
+tests/
+├── test_gestion_datos.py
+└── test_api_dispositivos.py
+
+docs/
+└── practica-08/
+    └── README.md
+```
+
+#### 3. Desarrollo de la API
+
+Se implementó una aplicación Flask capaz de administrar dispositivos de red almacenados en formato JSON.
+
+La API incluye los siguientes endpoints:
+
+| Método | Endpoint | Descripción |
+|----------|----------|----------|
+| GET | / | Verifica el funcionamiento de la API |
+| GET | /api/dispositivos | Consulta todos los dispositivos |
+| GET | /api/dispositivos/<id> | Consulta un dispositivo específico |
+| POST | /api/dispositivos | Registra un nuevo dispositivo |
+| PUT | /api/dispositivos/<id> | Actualiza un dispositivo existente |
+| DELETE | /api/dispositivos/<id> | Elimina un dispositivo |
+
+#### 4. Operaciones CRUD implementadas
+
+**Create (POST)**
+
+Permite registrar nuevos dispositivos en el archivo JSON.
+
+**Read (GET)**
+
+Permite consultar todos los dispositivos o un dispositivo específico mediante su identificador.
+
+**Update (PUT)**
+
+Permite modificar la información de dispositivos previamente registrados.
+
+**Delete (DELETE)**
+
+Permite eliminar dispositivos del archivo JSON.
+
+#### 5. Persistencia de datos
+
+Toda la información se almacena en:
+
+```text
+data/dispositivos.json
+```
+
+Los cambios realizados mediante la API permanecen guardados incluso después de reiniciar la aplicación.
+
+#### 6. Pruebas realizadas
+
+Se verificó el correcto funcionamiento de:
+
+- Consulta de todos los dispositivos.
+- Consulta individual por identificador.
+- Registro de nuevos dispositivos.
+- Actualización de registros existentes.
+- Eliminación de dispositivos.
+- Validación de datos incorrectos.
+- Manejo de identificadores inexistentes.
+
+También se ejecutaron nuevamente las pruebas unitarias previamente desarrolladas:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+confirmando el correcto funcionamiento de las funciones de lectura, búsqueda y validación.
+
+#### 7. Tecnologías utilizadas
+
+- Python 3
+- Flask
+- JSON
+- Visual Studio Code
+- Git y GitHub
+- PowerShell
+
+### Relación con las prácticas anteriores
+
+- **Práctica 5:** Automatización básica mediante scripts Python y Telnet.
+- **Práctica 6:** Automatización de múltiples topologías utilizando Netmiko.
+- **Práctica 7:** Gestión de datos, validaciones y pruebas unitarias.
+- **Práctica 8:** Integración de una API REST para administrar los dispositivos mediante servicios web.
+
+### Conclusión
+
+Durante esta práctica se desarrolló una API REST funcional utilizando Flask para administrar dispositivos de red mediante operaciones CRUD. Flask permitió crear endpoints capaces de recibir solicitudes HTTP y devolver respuestas en formato JSON, facilitando la comunicación entre el cliente y la aplicación.
+
+Se comprendieron las diferencias entre los métodos HTTP utilizados en una API: GET para consultar información, POST para crear registros, PUT para actualizar datos existentes y DELETE para eliminar registros. Cada uno de estos métodos fue implementado y probado satisfactoriamente dentro del proyecto.
+
+La comunicación entre el cliente y la API se realiza mediante solicitudes HTTP, mientras que la información se intercambia utilizando JSON, un formato ligero y ampliamente utilizado para compartir datos entre aplicaciones de forma estructurada.
+
+La información de los dispositivos se conserva gracias al archivo `dispositivos.json`, permitiendo mantener los cambios realizados incluso después de reiniciar el servidor. Durante el desarrollo se enfrentaron retos relacionados con la validación de datos, la implementación de rutas HTTP y la integración con Git y GitHub, los cuales fueron resueltos mediante pruebas y depuración del código.
+
+Finalmente, se concluye que disponer de una API para administrar dispositivos de red ofrece ventajas importantes, como centralizar la información, facilitar la automatización, mejorar la administración de los recursos y permitir futuras integraciones con otras herramientas de monitoreo y gestión de infraestructura.
+
+### Estado de la práctica
+
+**Práctica 08: Completada.**
+
+
+
+
