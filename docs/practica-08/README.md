@@ -172,6 +172,13 @@ Respuesta:
 - Verificación de los cambios directamente en el archivo `dispositivos.json`.
 - Ejecución satisfactoria de las pruebas unitarias.
 
+
 ## 10. Conclusiones del equipo
 
-Durante la práctica se desarrolló una API REST con Flask para administrar dispositivos de red mediante operaciones CRUD. Se comprobó el funcionamiento de cada endpoint y la persistencia de los datos en un archivo JSON. Además, se verificó que las funciones desarrolladas en prácticas anteriores continúan operando correctamente mediante pruebas unitarias, fortaleciendo el proceso de desarrollo y validación de aplicaciones basadas en servicios web.
+Durante el desarrollo de esta práctica se logró implementar una API REST funcional utilizando Flask para la administración de dispositivos de red. A través de las operaciones CRUD fue posible consultar, registrar, actualizar y eliminar información almacenada en un archivo JSON, comprobando que los cambios realizados se conservan correctamente incluso después de reiniciar la aplicación.
+
+Asimismo, se reforzaron conocimientos relacionados con el protocolo HTTP, el manejo de rutas, el intercambio de datos en formato JSON y el desarrollo de servicios web en Python. La implementación de los diferentes endpoints permitió comprender la función de los métodos GET, POST, PUT y DELETE dentro de una arquitectura REST.
+
+También se verificó el correcto funcionamiento de las funciones desarrolladas en prácticas anteriores mediante pruebas unitarias, garantizando que la integración de la API no afectó los procesos de lectura, búsqueda y validación de datos. Como resultado, se obtuvo una aplicación más completa, organizada y preparada para futuras mejoras, como la integración con bases de datos, herramientas de pruebas especializadas y sistemas de automatización de redes más avanzados.
+
+En conclusión, la práctica permitió aplicar de manera integral conceptos de programación, manejo de datos y desarrollo de APIs, fortaleciendo las habilidades necesarias para construir soluciones orientadas a la administración y automatización de infraestructuras de red.
